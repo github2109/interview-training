@@ -95,10 +95,21 @@ Thứ tự nhớ: **I-C-P-A-L**. Khung mỗi câu: **ý nghĩa với mình (1 c�
 
 Tên tiếng Anh chính thức (nên nói đúng): **1% Improvement · Driven by Customer Success · Enjoy Problem Solving · Be Accountable · Love our People & Communities**.
 
-### 3.1 1% Improvement — Exponential rate limiting (PlaySweeps)
-> To me, 1% improvement means I don't wait for a big project or for permission to make something better. At PlaySweeps, I noticed that our sensitive endpoints, like login and verification, only had a basic limit. Nobody had asked for it, but I proposed and added exponential rate limiting: each repeated failure increases the waiting time, so it slows down abuse without hurting normal players. It was a small change, but it closed a real risk. I do the same with myself: I'm preparing for the PTE Academic to improve my English step by step. At ShedPro I'd keep that habit: small refactors and tests every time I touch an area, instead of waiting for a big rewrite.
+### 3.1 1% Improvement — Thói quen dọn code liên quan mỗi khi làm task (câu chuyện của Hiệp)
+Ý của Hiệp: task chưa xong khi chỉ "chạy được", mà phải **sạch, dễ bảo trì, dễ mở rộng**. Mỗi lần làm task đều đọc code liên quan (thường là legacy, viết lâu rồi, chưa sạch, chưa tối ưu) và **cải thiện vài dòng dù không nằm trong task**. Đó là thói quen, nên code tốt lên từng ngày. Trong ngành gọi là **Boy Scout Rule**: "leave the code a little better than you found it".
 
-Dự phòng: tối ưu fetch/cache config AVA [Hiệp điền: con số trước/sau nếu có]; viết technical design trước khi code (Quest Engine V2, Banner System, CRM Direct-Target Offers).
+> To me, a task isn't finished just because it works. It also has to be good quality, and easy for the next developer to maintain and extend.
+> So whenever I work on a task, I always read the code around it. Often it's legacy code that someone wrote a long time ago, so it's not always clean or well optimized. When I see something like that, I try to improve it a little, even if it's not part of my ticket. Sometimes it's only a few lines: a clearer name, a duplicated block pulled into one method, or a slow query fixed.
+> For example, [Hiệp điền: một lần cụ thể, 1–2 câu. Ví dụ dạng: "At Joblogic, while adding the spend-limit check, I found the same validation copied in three handlers, so I moved it into one place and added a test for it." / "At PlaySweeps, while working on …, I noticed … and changed it to …"].
+> It's not a big refactoring project. It's just a habit. But because I do it on every task, the code gets a little better every day, and that's exactly how I understand 1% improvement. At ShedPro, especially with code taken over from a partner, I'd keep the same habit.
+
+Câu bị hỏi tiếp (CEO hay hỏi "có rủi ro / làm chậm không?"):
+> **"Doesn't that slow you down, or risk breaking something?"**
+> I keep it small and safe. I only clean code I already understand and that's covered by tests, or I add a test first. I put the cleanup in a separate commit so the reviewer can see it clearly, and if a change is bigger, I don't do it silently: I create a ticket and discuss it with the team first. So it doesn't delay the task, and nobody gets surprised.
+
+Lưu ý tiếng Anh (so với bản Hiệp viết): "is not **finished**" (không phải "finish"), "it **has** to be" (không "have"), "code" thường không thêm -s, "written by someone **a long time ago**", "**maybe** it's only a few lines" → nói "**sometimes it's only** a few lines".
+
+Dự phòng (nếu CEO muốn thêm ví dụ khác): **exponential rate limiting** ở PlaySweeps (tự đề xuất, không ai giao: mỗi lần sai liên tiếp thì thời gian chờ tăng, chặn abuse mà không ảnh hưởng người chơi bình thường); tối ưu fetch/cache config AVA [Hiệp điền: con số trước/sau nếu có]; viết technical design trước khi code; tự học PTE để cải thiện tiếng Anh từng bước.
 
 ### 3.2 Driven by Customer Success — Job Spend Limit (Joblogic)
 > For me, a feature isn't done when the ticket is closed. It's done when it solves the customer's problem. At Joblogic, a UK field-service platform, I built a job spend-limit warning. It looked simple, but when I walked through how customers actually use it, I found two gaps: the second and later visits had to be compared with the remaining budget, not the full limit, and visits already sent to an engineer's phone could keep an old limit. I raised both before release, and we added remaining-budget logic and a "redeploy required" flag. So customers got a warning they could trust. With ShedPro, I'd want to understand how a shed dealer actually runs their day, so I can spot the problem before they hit it.
@@ -127,7 +138,7 @@ Dự phòng (nếu chưa chuẩn bị kịp lỗi): **Feature lead Quest Engine 
 
 | Câu hỏi | Dùng chuyện |
 |---|---|
-| Something you improved without being asked | Rate limiting / cache AVA |
+| Something you improved without being asked | Thói quen dọn code liên quan (3.1), rate limiting |
 | Went beyond the requirement for a customer | Job Spend Limit |
 | Hardest problem / something you didn't know | Socure |
 | Mistake / failure | [Lỗi thật] |
@@ -173,7 +184,7 @@ Lưu ý: chỉ nhắc chuyện quỹ 15% / Academy nếu tự tin; nếu ông h�
 ### 4.3 Core values (90%)
 
 **"We have five core values. Which one resonates with you most?"**
-> 1% Improvement. I don't believe in waiting for a perfect version or a big rewrite. [Kể 3.1 trong 30 giây.] And honestly, Be Accountable is a close second, because I think trust in a team starts with people owning their mistakes.
+> 1% Improvement. I don't believe in waiting for a perfect version or a big rewrite. Every time I work on a task, I also leave the code around it a little cleaner, even if it's not in my ticket. [Kể ví dụ ở 3.1 trong 30 giây.] And honestly, Be Accountable is a close second, because I think trust in a team starts with people owning their mistakes.
 
 **"Which value is hardest for you?"** (60%) Phải thật, và đang cải thiện.
 > Probably the part of Enjoy Problem Solving that says "ask for help when needed". My natural habit is to keep digging on my own, because I enjoy it. But I learned that if I'm blocking others, staying quiet costs the team more. So now I set a time limit for myself, and when I hit it, I ask, with what I've already tried.
